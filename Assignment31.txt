@@ -1,0 +1,84 @@
+Part A: Short Questions
+1. Define a Functional Interface in Java.
+ANS:-A Functional Interface is an interface that contains exactly one abstract method. It can have default and static methods but only one abstract method. Functional interfaces are used mainly with lambda expressions.
+
+2. What is the purpose of the @FunctionalInterface annotation?
+ANS:-The @FunctionalInterface annotation ensures that the interface has exactly one abstract method.
+It prevents accidental addition of more abstract methods and indicates that the interface is intended for lambda expressions.
+
+3. Write the syntax of a lambda expression.
+ANS:-(parameters) -> expression
+
+4. Mention any two built-in functional interfaces and their use.
+ANS:- *Predicate<T> – Takes one input and returns a boolean result (used for testing conditions).
+      *Function<T, R> – Takes one input and returns a result of type R (used for transformations).
+
+5. Explain the difference between anonymous classes and lambda expressions.
+ANS:-| Anonymous Class                             | Lambda Expression                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Creates an object of an anonymous subclass. | Does not create a class; provides a concise way to implement functional interfaces. |
+| Verbose syntax.                             | Short and readable.                                                                 |
+| Can have multiple methods or fields.        | Only allowed for functional interfaces (one abstract method).                       |
+| Has its own scope.                          | Shares the same scope as the surrounding code.                                      |
+
+
+Part B: Coding Questions
+6. Create a functional interface named Greeting with a method sayHello(). Implement it using a lambda expression.
+ANS:-@FunctionalInterface
+interface Greeting {
+    void sayHello();
+}
+public class Main {
+    public static void main(String[] args) {
+        Greeting g = () -> System.out.println("Hello from Lambda!");
+        g.sayHello();
+    }
+}
+
+
+7. Write a Java program using Predicate to check whether a number is positive or negative.
+ANS:-import java.util.function.Predicate;
+public class CheckNumber {
+    public static void main(String[] args) {
+        Predicate<Integer> isPositive = n -> n > 0;
+        int num = -5;
+        if (isPositive.test(num)) {
+            System.out.println(num + " is positive");
+        } else {
+            System.out.println(num + " is negative");
+        }
+    }
+}
+
+8. Write a Java program using Function to calculate the cube of a number.
+ANS:-import java.util.function.Function;
+public class CubeExample {
+    public static void main(String[] args) {
+        Function<Integer, Integer> cube = n -> n * n * n;
+        int number = 4;
+        System.out.println("Cube of " + number + " = " + cube.apply(number));
+    }
+}
+
+
+9. Use a Consumer interface to print each element in a list of strings using lambda expression.
+ANS:-import java.util.*;
+import java.util.function.Consumer;
+public class ListPrinter {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
+        Consumer<String> printer = s -> System.out.println(s);
+        names.forEach(printer);
+    }
+}
+
+
+10. Write a Java program to demonstrate BiFunction interface for subtracting two numbers.
+ANS:-import java.util.function.BiFunction;
+public class SubtractionExample {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> subtract = (a, b) -> a - b;
+        int result = subtract.apply(20, 5);
+        System.out.println("Result: " + result);
+    }
+}
